@@ -1,0 +1,222 @@
+{
+ "generated": "2026-12-28",
+ "source": "google/fonts ofl/",
+ "fonts": [
+  {
+   "slug": "alexandria",
+   "family": "Alexandria",
+   "file": "Alexandria[wght].ttf",
+   "bytes": 332488,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/alexandria/Alexandria%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/alexandria/OFL.txt"
+  },
+  {
+   "slug": "almarai",
+   "family": "Almarai",
+   "file": "Almarai-Regular.ttf",
+   "bytes": 152824,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/Almarai-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/almarai/OFL.txt"
+  },
+  {
+   "slug": "amiri",
+   "family": "Amiri",
+   "file": "Amiri-Regular.ttf",
+   "bytes": 431116,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/Amiri-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/amiri/OFL.txt"
+  },
+  {
+   "slug": "arefruqaa",
+   "family": "Aref Ruqaa",
+   "file": "ArefRuqaa-Regular.ttf",
+   "bytes": 110696,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/arefruqaa/ArefRuqaa-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/arefruqaa/OFL.txt"
+  },
+  {
+   "slug": "baloobhaijaan2",
+   "family": "Baloo Bhaijaan 2",
+   "file": "BalooBhaijaan2[wght].ttf",
+   "bytes": 285508,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloobhaijaan2/BalooBhaijaan2%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloobhaijaan2/OFL.txt"
+  },
+  {
+   "slug": "cairo",
+   "family": "Cairo",
+   "file": "Cairo[slnt,wght].ttf",
+   "bytes": 599548,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/cairo/OFL.txt"
+  },
+  {
+   "slug": "changa",
+   "family": "Changa",
+   "file": "Changa[wght].ttf",
+   "bytes": 132140,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/changa/Changa%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/changa/OFL.txt"
+  },
+  {
+   "slug": "elmessiri",
+   "family": "El Messiri",
+   "file": "ElMessiri[wght].ttf",
+   "bytes": 138664,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/elmessiri/ElMessiri%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/elmessiri/OFL.txt"
+  },
+  {
+   "slug": "gulzar",
+   "family": "Gulzar",
+   "file": "Gulzar-Regular.ttf",
+   "bytes": 963496,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/gulzar/Gulzar-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/gulzar/OFL.txt"
+  },
+  {
+   "slug": "harmattan",
+   "family": "Harmattan",
+   "file": "Harmattan-Regular.ttf",
+   "bytes": 573500,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/harmattan/Harmattan-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/harmattan/OFL.txt"
+  },
+  {
+   "slug": "ibmplexsansarabic",
+   "family": "IBM Plex Sans Arabic",
+   "file": "IBMPlexSansArabic-Regular.ttf",
+   "bytes": 235924,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/OFL.txt"
+  },
+  {
+   "slug": "jomhuria",
+   "family": "Jomhuria",
+   "file": "Jomhuria-Regular.ttf",
+   "bytes": 172276,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jomhuria/Jomhuria-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/jomhuria/OFL.txt"
+  },
+  {
+   "slug": "kufam",
+   "family": "Kufam",
+   "file": "Kufam[wght].ttf",
+   "bytes": 428544,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/kufam/Kufam%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/kufam/OFL.txt"
+  },
+  {
+   "slug": "lateef",
+   "family": "Lateef",
+   "file": "Lateef-Regular.ttf",
+   "bytes": 241092,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lateef/Lateef-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/lateef/OFL.txt"
+  },
+  {
+   "slug": "lemonada",
+   "family": "Lemonada",
+   "file": "Lemonada[wght].ttf",
+   "bytes": 189204,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lemonada/Lemonada%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/lemonada/OFL.txt"
+  },
+  {
+   "slug": "mada",
+   "family": "Mada",
+   "file": "Mada[wght].ttf",
+   "bytes": 181408,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mada/Mada%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/mada/OFL.txt"
+  },
+  {
+   "slug": "marhey",
+   "family": "Marhey",
+   "file": "Marhey[wght].ttf",
+   "bytes": 198704,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/marhey/Marhey%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/marhey/OFL.txt"
+  },
+  {
+   "slug": "markazitext",
+   "family": "Markazi Text",
+   "file": "MarkaziText[wght].ttf",
+   "bytes": 296896,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/markazitext/MarkaziText%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/markazitext/OFL.txt"
+  },
+  {
+   "slug": "notokufiarabic",
+   "family": "Noto Kufi Arabic",
+   "file": "NotoKufiArabic[wght].ttf",
+   "bytes": 434204,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/NotoKufiArabic%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/notokufiarabic/OFL.txt"
+  },
+  {
+   "slug": "notonaskharabic",
+   "family": "Noto Naskh Arabic",
+   "file": "NotoNaskhArabic[wght].ttf",
+   "bytes": 307592,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/NotoNaskhArabic%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonaskharabic/OFL.txt"
+  },
+  {
+   "slug": "notonastaliqurdu",
+   "family": "Noto Nastaliq Urdu",
+   "file": "NotoNastaliqUrdu[wght].ttf",
+   "bytes": 690304,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonastaliqurdu/NotoNastaliqUrdu%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonastaliqurdu/OFL.txt"
+  },
+  {
+   "slug": "notosansarabic",
+   "family": "Noto Sans Arabic",
+   "file": "NotoSansArabic[wdth,wght].ttf",
+   "bytes": 844676,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansarabic/OFL.txt"
+  },
+  {
+   "slug": "rakkas",
+   "family": "Rakkas",
+   "file": "Rakkas-Regular.ttf",
+   "bytes": 146824,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/rakkas/Rakkas-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/rakkas/OFL.txt"
+  },
+  {
+   "slug": "readexpro",
+   "family": "Readex Pro",
+   "file": "ReadexPro[HEXP,wght].ttf",
+   "bytes": 278544,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/readexpro/ReadexPro%5BHEXP%2Cwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/readexpro/OFL.txt"
+  },
+  {
+   "slug": "reemkufi",
+   "family": "Reem Kufi",
+   "file": "ReemKufi[wght].ttf",
+   "bytes": 127152,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/reemkufi/ReemKufi%5Bwght%5D.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/reemkufi/OFL.txt"
+  },
+  {
+   "slug": "scheherazadenew",
+   "family": "Scheherazade New",
+   "file": "ScheherazadeNew-Regular.ttf",
+   "bytes": 331504,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/scheherazadenew/OFL.txt"
+  },
+  {
+   "slug": "tajawal",
+   "family": "Tajawal",
+   "file": "Tajawal-Regular.ttf",
+   "bytes": 60364,
+   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/Tajawal-Regular.ttf",
+   "licence": "https://raw.githubusercontent.com/google/fonts/main/ofl/tajawal/OFL.txt"
+  }
+ ]
+}
