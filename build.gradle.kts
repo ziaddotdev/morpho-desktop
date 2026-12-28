@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "app.morpho"
-version = "0.1.0"
+version = "0.1.1"
 
 val skikoVersion = providers.gradleProperty("skiko.version").getOrElse("0.8.18")
 

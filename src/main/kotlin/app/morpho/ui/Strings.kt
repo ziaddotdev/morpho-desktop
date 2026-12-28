@@ -119,6 +119,7 @@ object Strings {
         "run.working" to "شغال…",
 
         "queue.title" to "%1\$s ملفات",
+        "queue.one" to "ملف واحد",
         "queue.waiting" to "مستني",
         "queue.analyzing" to "بيفحص",
         "queue.done" to "خلص",
@@ -290,6 +291,7 @@ object Strings {
         "run.working" to "Working…",
 
         "queue.title" to "%1\$s files",
+        "queue.one" to "One file",
         "queue.waiting" to "waiting",
         "queue.analyzing" to "reading",
         "queue.done" to "done",

@@ -1,28 +1,28 @@
 package app.morpho.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FolderOpen
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.morpho.core.Catalog
 import app.morpho.core.Kind
 import app.morpho.core.SubtitleDirection
@@ -30,48 +30,18 @@ import app.morpho.core.SubtitlePosition
 import app.morpho.core.TrackMode
 
 /**
- * One line of the form: the name on the leading side in a fixed column, the
- * control beside it. The fixed column is what makes a card look like a form
- * instead of a scatter: every control starts at the same place, in either
- * direction.
+ * One card with every choice in it, grouped and divided, the way the LOADERS
+ * desktop settings card is: a dim label on the leading side, the control on the
+ * trailing side, no dividers inside a group.
  */
 @Composable
-fun FormRow(
-    label: String,
-    hint: String? = null,
-    content: @Composable () -> Unit,
-) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.width(150.dp),
-            maxLines = 2,
-        )
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            content()
-            if (hint != null) {
-                Text(
-                    hint,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-    }
-}
-
-/** Output: container, the two codec choices, and where the result goes. */
-@Composable
-fun OutputSection(ui: UiState, controller: MorphoController, onPickFolder: () -> Unit) {
+fun SettingsCard(ui: UiState, controller: MorphoController, dialogs: FileDialogs) {
     val lang = ui.lang
-    val container = ui.container
-    MorphoCard {
-        SectionTitle(Strings.t(lang, "out.title"))
-
+    Panel {
+        GroupLabel(Strings.t(lang, "out.title"))
+        val container = ui.container
         if (container != null) {
-            FormRow(Strings.t(lang, "out.container")) {
+            SettingRow(Strings.t(lang, "out.container")) {
                 PickerButton(
                     value = "${container.label} (.${container.extension})",
                     options = ui.containers.map { it.id to "${it.label} (.${it.extension})" },
@@ -81,60 +51,57 @@ fun OutputSection(ui: UiState, controller: MorphoController, onPickFolder: () ->
 
         if (container != null && container.kind != Kind.AUDIO) {
             if (ui.videoMode == TrackMode.CONVERT && ui.videoCodecs.isNotEmpty()) {
-                FormRow(
-                    Strings.t(lang, "out.videoCodec"),
-                    hint = ui.videoCodec?.note?.takeIf { it.isNotBlank() },
-                ) {
+                SettingRow(Strings.t(lang, "out.videoCodec")) {
                     PickerButton(
                         value = ui.videoCodec?.label ?: Strings.t(lang, "common.unknown"),
                         options = ui.videoCodecs.map { it.id to it.label },
                     ) { id -> Catalog.videoCodec(id)?.let(controller::setVideoCodec) }
                 }
             }
-            FormRow("") {
+            SettingRow("") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ChoicePill(
+                    ModeChip(
                         label = Strings.t(lang, "out.reencode"),
                         selected = ui.videoMode == TrackMode.CONVERT,
                         onClick = { controller.setVideoMode(TrackMode.CONVERT) },
                         enabled = ui.videoCodecs.isNotEmpty(),
                     )
-                    ChoicePill(
+                    ModeChip(
                         label = Strings.t(lang, "out.copyVideo"),
                         selected = ui.videoMode == TrackMode.COPY,
                         onClick = { controller.setVideoMode(TrackMode.COPY) },
                         enabled = !ui.burn,
                     )
                 }
-                if (ui.burn && ui.videoMode == TrackMode.COPY) {
-                    QuietText(Strings.t(lang, "out.copyBlockedByBurn"))
-                }
+            }
+            if (ui.burn && ui.videoMode == TrackMode.COPY) {
+                Text(Strings.t(lang, "out.copyBlockedByBurn"), color = TextDim, fontSize = 11.sp)
             }
         }
 
         if (container != null && container.kind != Kind.IMAGE) {
             if (ui.audioMode == TrackMode.CONVERT && ui.audioCodecs.isNotEmpty()) {
-                FormRow(Strings.t(lang, "out.audioCodec")) {
+                SettingRow(Strings.t(lang, "out.audioCodec")) {
                     PickerButton(
                         value = ui.audioCodec?.label ?: Strings.t(lang, "common.unknown"),
                         options = ui.audioCodecs.map { it.id to it.label },
                     ) { id -> Catalog.audioCodec(id)?.let(controller::setAudioCodec) }
                 }
             }
-            FormRow("") {
+            SettingRow("") {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ChoicePill(
+                    ModeChip(
                         label = Strings.t(lang, "out.reencodeAudio"),
                         selected = ui.audioMode == TrackMode.CONVERT,
                         onClick = { controller.setAudioMode(TrackMode.CONVERT) },
                         enabled = ui.audioCodecs.isNotEmpty(),
                     )
-                    ChoicePill(
+                    ModeChip(
                         label = Strings.t(lang, "out.copyAudio"),
                         selected = ui.audioMode == TrackMode.COPY,
                         onClick = { controller.setAudioMode(TrackMode.COPY) },
                     )
-                    ChoicePill(
+                    ModeChip(
                         label = Strings.t(lang, "out.noAudio"),
                         selected = ui.audioMode == TrackMode.DROP,
                         onClick = { controller.setAudioMode(TrackMode.DROP) },
@@ -143,79 +110,44 @@ fun OutputSection(ui: UiState, controller: MorphoController, onPickFolder: () ->
             }
         }
 
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                Icons.Filled.FolderOpen,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Spacer(Modifier.width(8.dp))
-            Column(Modifier.weight(1f)) {
-                Text(Strings.t(lang, "out.folder"), style = MaterialTheme.typography.bodyMedium)
-                Text(
-                    ui.outputDir?.absolutePath ?: Strings.t(lang, "out.folderDefault"),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            LinkAction(Strings.t(lang, "out.change"), onPickFolder)
-        }
-    }
-}
+        GroupDivider()
 
-/** Trim and frame rate. One card, because they are the same question. */
-@Composable
-fun TimingSection(ui: UiState, controller: MorphoController) {
-    val lang = ui.lang
-    MorphoCard {
-        SectionTitle(Strings.t(lang, "timing.title"))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        GroupLabel(Strings.t(lang, "timing.title"))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(
                 value = ui.trimStart,
                 onValueChange = controller::setTrimStart,
-                label = { Text(Strings.t(lang, "timing.start"), style = MaterialTheme.typography.bodySmall) },
+                label = { Text(Strings.t(lang, "timing.start"), fontSize = 11.sp) },
                 singleLine = true,
-                modifier = Modifier.width(150.dp),
+                modifier = Modifier.width(140.dp),
             )
             OutlinedTextField(
                 value = ui.trimEnd,
                 onValueChange = controller::setTrimEnd,
-                label = { Text(Strings.t(lang, "timing.end"), style = MaterialTheme.typography.bodySmall) },
+                label = { Text(Strings.t(lang, "timing.end"), fontSize = 11.sp) },
                 singleLine = true,
-                modifier = Modifier.width(150.dp),
+                modifier = Modifier.width(140.dp),
             )
             OutlinedTextField(
                 value = ui.frameRate,
                 onValueChange = controller::setFrameRate,
-                label = { Text(Strings.t(lang, "timing.fps"), style = MaterialTheme.typography.bodySmall) },
+                label = { Text(Strings.t(lang, "timing.fps"), fontSize = 11.sp) },
                 singleLine = true,
                 modifier = Modifier.width(150.dp),
             )
         }
-        QuietText(Strings.t(lang, "timing.fpsNote"))
-    }
-}
+        Text(Strings.t(lang, "timing.fpsNote"), color = TextDim, fontSize = 11.sp)
 
-/** Subtitles: the switch, the file, the font, and the four style choices. */
-@Composable
-fun SubtitleSection(
-    ui: UiState,
-    controller: MorphoController,
-    onPickSubtitle: () -> Unit,
-    onPickFont: () -> Unit,
-) {
-    val lang = ui.lang
-    MorphoCard {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        GroupDivider()
+
+        GroupLabel(Strings.t(lang, "subs.title"))
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.weight(1f)) {
-                Text(Strings.t(lang, "subs.burn"), style = MaterialTheme.typography.bodyLarge)
+                Text(Strings.t(lang, "subs.burn"), color = TextMain, fontSize = 13.sp)
                 Text(
                     ui.subtitleName.ifBlank { Strings.t(lang, "subs.pick") },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = TextDim,
+                    fontSize = 11.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -224,55 +156,59 @@ fun SubtitleSection(
         }
 
         if (ui.burn) {
-            FormRow(Strings.t(lang, "subs.title")) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SecondaryAction(Strings.t(lang, "subs.pick"), onPickSubtitle)
-                    SecondaryAction(
-                        text = "${Strings.t(lang, "subs.font")}: ${ui.font?.display ?: "Noto Naskh Arabic"}",
-                        onClick = onPickFont,
-                    )
-                }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                PresetChip(
+                    label = Strings.t(lang, "subs.pick"),
+                    selected = ui.subtitleFile != null,
+                    onClick = { dialogs.pickSubtitle { file -> if (file != null) controller.setSubtitleFile(file) } },
+                )
+                PresetChip(
+                    label = "${Strings.t(lang, "subs.font")}: ${ui.font?.display ?: "Noto Naskh Arabic"}",
+                    selected = false,
+                    onClick = { dialogs.pickFont { file -> if (file != null) controller.importFont(file) } },
+                )
             }
 
-            FormRow(Strings.t(lang, "subs.size")) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            SettingRow(Strings.t(lang, "subs.size")) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Slider(
                         value = ui.fontSize.toFloat(),
                         onValueChange = { controller.setFontSize(it.toInt()) },
                         valueRange = 0f..96f,
                         steps = 95,
-                        modifier = Modifier.width(240.dp),
+                        modifier = Modifier.width(180.dp),
                     )
                     Text(
                         if (ui.fontSize == 0) Strings.t(lang, "subs.auto") else "${ui.fontSize}px",
-                        style = MaterialTheme.typography.bodyMedium,
+                        color = TextMain,
+                        fontSize = 12.sp,
                     )
                 }
             }
 
-            FormRow(Strings.t(lang, "subs.position")) {
+            SettingRow(Strings.t(lang, "subs.position")) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ChoicePill(Strings.t(lang, "subs.bottom"), ui.position == SubtitlePosition.BOTTOM, onClick = {
+                    PresetChip(Strings.t(lang, "subs.bottom"), ui.position == SubtitlePosition.BOTTOM, onClick = {
                         controller.setPosition(SubtitlePosition.BOTTOM)
                     })
-                    ChoicePill(Strings.t(lang, "subs.middle"), ui.position == SubtitlePosition.MIDDLE, onClick = {
+                    PresetChip(Strings.t(lang, "subs.middle"), ui.position == SubtitlePosition.MIDDLE, onClick = {
                         controller.setPosition(SubtitlePosition.MIDDLE)
                     })
-                    ChoicePill(Strings.t(lang, "subs.top"), ui.position == SubtitlePosition.TOP, onClick = {
+                    PresetChip(Strings.t(lang, "subs.top"), ui.position == SubtitlePosition.TOP, onClick = {
                         controller.setPosition(SubtitlePosition.TOP)
                     })
                 }
             }
 
-            FormRow(Strings.t(lang, "subs.direction")) {
+            SettingRow(Strings.t(lang, "subs.direction")) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ChoicePill(Strings.t(lang, "subs.autoDir"), ui.direction == SubtitleDirection.AUTO, onClick = {
+                    PresetChip(Strings.t(lang, "subs.autoDir"), ui.direction == SubtitleDirection.AUTO, onClick = {
                         controller.setDirection(SubtitleDirection.AUTO)
                     })
-                    ChoicePill(Strings.t(lang, "subs.rtl"), ui.direction == SubtitleDirection.RTL, onClick = {
+                    PresetChip(Strings.t(lang, "subs.rtl"), ui.direction == SubtitleDirection.RTL, onClick = {
                         controller.setDirection(SubtitleDirection.RTL)
                     })
-                    ChoicePill(Strings.t(lang, "subs.ltr"), ui.direction == SubtitleDirection.LTR, onClick = {
+                    PresetChip(Strings.t(lang, "subs.ltr"), ui.direction == SubtitleDirection.LTR, onClick = {
                         controller.setDirection(SubtitleDirection.LTR)
                     })
                 }
@@ -281,45 +217,75 @@ fun SubtitleSection(
     }
 }
 
-/** The line under a file name: type, size, length, streams. */
+/** A dim label on the leading side, the control on the trailing side. */
 @Composable
-fun SourceMeta(ui: UiState, job: app.morpho.core.Job) {
-    val lang = ui.lang
-    val info = job.info
-    if (info == null) {
-        Skeleton(width = 240.dp, height = 11.dp)
-        return
-    }
-    val parts = mutableListOf<String>()
-    parts += info.formatName.substringBefore(',').ifBlank { Strings.t(lang, "common.unknown") }
-    if (info.sizeBytes > 0) parts += Fmt.bytes(info.sizeBytes)
-    if (info.durationMs > 0) parts += Fmt.duration(info.durationMs)
-    Text(
-        Fmt.ltrIsolate(parts.joinToString(" · ")),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    val streams = listOfNotNull(info.video?.label?.let { "video: $it" }, info.audio?.label?.let { "audio: $it" })
-    if (streams.isNotEmpty()) {
-        Text(
-            Fmt.ltrIsolate(streams.joinToString("   ")),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-    if (info.subtitles.isNotEmpty()) {
-        Text(
-            Strings.t(lang, "source.subtitles", info.subtitles.size),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+private fun SettingRow(label: String, content: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (label.isNotBlank()) {
+            Text(
+                label,
+                color = TextDim,
+                fontSize = 12.sp,
+                modifier = Modifier.weight(1f),
+                maxLines = 2,
+            )
+        } else {
+            Spacer(Modifier.weight(1f))
+        }
+        Spacer(Modifier.width(12.dp))
+        content()
     }
 }
 
-/** Room filler so a short screen does not look like a mistake. */
 @Composable
-fun BottomSpacer() {
-    Spacer(Modifier.height(28.dp))
+private fun GroupLabel(text: String) {
+    Text(
+        text,
+        color = TextMain,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.padding(top = 2.dp),
+    )
+}
+
+@Composable
+private fun GroupDivider() {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .height(1.dp)
+            .then(Modifier),
+    ) {
+        Surface(color = LineColor, modifier = Modifier.fillMaxWidth().height(1.dp)) {}
+    }
+}
+
+/** A line that is a value, not a control: used where a row needs to explain itself. */
+@Composable
+fun HintLine(text: String) {
+    Text(text, color = TextDim, fontSize = 11.sp, modifier = Modifier.padding(start = 130.dp))
+}
+
+@Composable
+fun SpacerRow(height: Int = 8) {
+    Spacer(Modifier.height(height.dp))
+}
+
+@Composable
+fun CardTitle(text: String) {
+    Text(text, color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+}
+
+@Composable
+fun Quiet(text: String) {
+    Text(text, color = TextDim, fontSize = 11.sp)
+}
+
+@Composable
+fun RoundShape() = RoundedCornerShape(10.dp)
+
+@Composable
+fun ThemeAwareSurface(content: @Composable () -> Unit) {
+    Surface(color = MaterialTheme.colorScheme.surface) { content() }
 }

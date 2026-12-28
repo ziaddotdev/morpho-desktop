@@ -1,5 +1,13 @@
 package app.morpho.ui
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -399,4 +407,230 @@ fun DimText(text: String) {
         maxLines = 3,
         overflow = TextOverflow.Ellipsis,
     )
+}
+
+// ---------------------------------------------------------------------------
+// The desktop vocabulary, matched to LOADERS desktop: a page, a card one step
+// above it, a row one step above the card, one accent for the live thing, and
+// text buttons for everything that is not the primary action.
+// ---------------------------------------------------------------------------
+
+/** Spacing scale, same numbers as LOADERS desktop. */
+object Space {
+    val xxs = 4.dp
+    val xs = 8.dp
+    val sm = 12.dp
+    val md = 16.dp
+    val lg = 24.dp
+    val xl = 32.dp
+}
+
+val Accent: Color @Composable get() = MaterialTheme.colorScheme.secondary
+val OnAccent: Color @Composable get() = MaterialTheme.colorScheme.onSecondary
+val Bg: Color @Composable get() = MaterialTheme.colorScheme.background
+val CardBg: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainerLow
+val CardHiBg: Color @Composable get() = MaterialTheme.colorScheme.surfaceContainerHigh
+val LineColor: Color @Composable get() = MaterialTheme.colorScheme.outlineVariant
+val TextMain: Color @Composable get() = MaterialTheme.colorScheme.onSurface
+val TextDim: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+val Danger: Color @Composable get() = MaterialTheme.colorScheme.error
+val GoodColor: Color @Composable get() = MaterialTheme.colorScheme.tertiary
+
+/** A card: the surface everything on the page sits on. */
+@Composable
+fun Panel(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Surface(
+        color = CardBg,
+        shape = RoundedCornerShape(16.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .border(1.dp, LineColor, RoundedCornerShape(16.dp)),
+    ) {
+        Column(Modifier.padding(18.dp)) { content() }
+    }
+}
+
+/** A row inside a card: one step up from the card, and clickable. */
+@Composable
+fun PanelRow(
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: (() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val shape = RoundedCornerShape(9.dp)
+    Surface(
+        color = if (selected) Accent.copy(alpha = 0.16f) else CardHiBg,
+        shape = shape,
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, if (selected) Accent else LineColor, shape)
+            .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier),
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) { content() }
+    }
+}
+
+/** The primary action: the one filled button on a screen. */
+@Composable
+fun PrimaryButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    height: Dp = 52.dp,
+) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            disabledContainerColor = LineColor,
+            disabledContentColor = TextDim,
+        ),
+        shape = RoundedCornerShape(10.dp),
+        modifier = modifier.height(height),
+    ) {
+        Text(text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
+/** Everything else: a text button, accent for "go", dim for "later". */
+@Composable
+fun ActionText(
+    text: String,
+    onClick: () -> Unit,
+    accent: Boolean = true,
+    enabled: Boolean = true,
+) {
+    TextButton(onClick = onClick, enabled = enabled) {
+        Text(
+            text,
+            color = if (accent) Accent else TextDim,
+            fontSize = 12.sp,
+            fontWeight = if (accent) FontWeight.SemiBold else FontWeight.Normal,
+        )
+    }
+}
+
+/** A section heading over a list: the name, then how many. */
+@Composable
+fun SectionLabel(title: String, count: Int? = null, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        if (count != null && count > 0) {
+            Spacer(Modifier.width(8.dp))
+            Text("$count", color = TextDim, fontSize = 12.sp)
+        }
+    }
+}
+
+/** A chip for a mode: a pill, filled when it is the one in force. */
+@Composable
+fun ModeChip(label: String, selected: Boolean, onClick: () -> Unit, enabled: Boolean = true) {
+    Surface(
+        color = if (selected) Accent else Color.Transparent,
+        shape = RoundedCornerShape(50),
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .border(1.dp, if (selected) Accent else LineColor, RoundedCornerShape(50))
+            .then(if (enabled) Modifier.clickable { onClick() } else Modifier),
+    ) {
+        Text(
+            label,
+            color = when {
+                !enabled -> TextDim.copy(alpha = 0.5f)
+                selected -> OnAccent
+                else -> TextMain
+            },
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 7.dp),
+        )
+    }
+}
+
+/** A chip for a value: smaller radius, tinted when chosen. */
+@Composable
+fun PresetChip(label: String, selected: Boolean, onClick: () -> Unit, enabled: Boolean = true) {
+    val shape = RoundedCornerShape(9.dp)
+    Surface(
+        color = if (selected) Accent.copy(alpha = 0.16f) else CardHiBg,
+        shape = shape,
+        modifier = Modifier
+            .clip(shape)
+            .border(1.dp, if (selected) Accent else LineColor, shape)
+            .then(if (enabled) Modifier.clickable { onClick() } else Modifier),
+    ) {
+        Text(
+            label,
+            color = when {
+                !enabled -> TextDim.copy(alpha = 0.5f)
+                selected -> Accent
+                else -> TextMain
+            },
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+        )
+    }
+}
+
+/** The progress bar: a thin track, the accent for the part that is done. */
+@Composable
+fun AccentBar(progress: Float, modifier: Modifier = Modifier) {
+    val value = progress.coerceIn(0f, 1f)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(6.dp)
+            .clip(RoundedCornerShape(3.dp))
+            .background(LineColor),
+    ) {
+        if (value > 0f) {
+            Box(
+                Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(value)
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(Accent),
+            )
+        }
+    }
+}
+
+/** For work with no honest percentage: a segment that keeps moving. */
+@Composable
+fun BusyBar(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "busy")
+    val shift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(durationMillis = 1100, easing = LinearEasing)),
+        label = "busyShift",
+    )
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(6.dp)
+            .clip(RoundedCornerShape(3.dp))
+            .background(LineColor),
+    ) {
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val segment = maxWidth * 0.34f
+            Box(
+                Modifier
+                    .offset(x = (maxWidth - segment) * shift)
+                    .width(segment)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(3.dp))
+                    .background(Accent),
+            )
+        }
+    }
 }
